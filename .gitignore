@@ -1,0 +1,14 @@
+# Terraform files
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+*.tfvars.json
+
+# LocalStack data
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db

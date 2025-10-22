@@ -1,0 +1,12 @@
+# Docker Compose file to run LocalStack - simulates AWS services locally
+version: '3.8'  # Docker Compose file format version
+services:
+  localstack:  # Service name
+    image: localstack/localstack:latest  # Use latest LocalStack Docker image
+    ports:
+      - "4566:4566"  # Map LocalStack port to host (4566 is the main LocalStack port)
+    environment:
+      - SERVICES=s3  # Only enable S3 service (saves resources)
+      - DEBUG=1      # Enable debug logging
+    volumes:
+      - "./tmp/localstack:/var/lib/localstack"  # Persist LocalStack data locally
